@@ -692,7 +692,7 @@
           </li>
         </ul>
       </div>
-      <form id="consult-form" class="contact-form" action="https://formsubmit.co/456f019c706738f13be577458dc70cbb" method="POST">
+      <form id="consult-form" class="contact-form" action="https://formsubmit.co/ajax/josedlr93@aol.com" method="POST">
         <!-- Optional: custom subject line and disable FormSubmit's default CAPTCHA screen -->
         <input type="hidden" name="_subject" value="New Consultation Inquiry — Mark Chlan, CPA" />
         <input type="hidden" name="_captcha" value="false" />
@@ -726,13 +726,50 @@
           <label for="message">Brief Note on How Mark Can Help</label>
           <textarea id="message" name="message" rows="3" placeholder="Tell us a bit about your filing needs or timeline..."></textarea>
         </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%;">Send Inquiry</button>
+      
+        <button type="submit" id="submit-btn" class="btn btn-gold" style="width: 100%;">Send Inquiry</button>
+        <div id="form-status" style="margin-top: 14px; font-size: 0.92rem; font-weight: 600;"></div>
       </form>
       
       <script>
-        document.getElementById("consult-form").addEventListener("submit", function (e) {
-          if (this.querySelector('input[name="_honey"]').value.trim() !== "") {
-            e.preventDefault();
+        document.getElementById("consult-form").addEventListener("submit", async function (e) {
+          e.preventDefault();
+      
+          const honeypot = this.querySelector('input[name="_honey"]').value.trim();
+          if (honeypot !== "") return;
+      
+          const statusEl = document.getElementById("form-status");
+          const submitBtn = document.getElementById("submit-btn");
+          const formData = new FormData(this);
+      
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+          statusEl.style.color = "#4a5568";
+          statusEl.textContent = "";
+      
+          try {
+            const response = await fetch(this.action, {
+              method: "POST",
+              headers: { "Accept": "application/json" },
+              body: formData
+            });
+      
+            const data = await response.json();
+      
+            if (response.ok) {
+              this.reset();
+              statusEl.style.color = "#1e3552";
+              statusEl.textContent = "Thank you—your inquiry has been sent. (If this is your first test, check josedlr93@aol.com to activate the form.)";
+            } else {
+              statusEl.style.color = "#9b2c2c";
+              statusEl.textContent = data.message || "Something went wrong. Please try again.";
+            }
+          } catch (err) {
+            statusEl.style.color = "#9b2c2c";
+            statusEl.textContent = "Network error while sending. Please try again.";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Inquiry";
           }
         });
       </script>
