@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mark Chlan, CPA | Personal, Business, Payroll & Estate Tax Services</title>
+  <style>
+    :root {
+      --navy: #132338;
+      --navy-light: #1e3552;
+      --gold: #b59449;
+      --gold-hover: #9e7f3a;
+      --off-white: #f8f9fa;
+      --white: #ffffff;
+      --slate-dark: #2d3748;
+      --slate: #4a5568;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--slate-dark);
+      background-color: var(--off-white);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Highlighted placeholder styling for easy client review */
+    .placeholder {
+      background-color: #fef3c7;
+      color: #92400e;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-name span {
+      color: var(--gold);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--white);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: var(--white);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--white);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 96px 0 88px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 3.1rem;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 36px;
+      font-size: 1.2rem;
+      color: #e2e8f0;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .trust-strip {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .trust-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .trust-item span.dot {
+      color: var(--gold);
+      margin-right: 6px;
+    }
+
+    /* Section Defaults */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 54px;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--slate);
+      font-size: 1.05rem;
+    }
+
+    /* 4 Core Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 6px;
+      padding: 32px 26px;
+      transition: transform 0.2s, box-shadow 0.2s, border-top-color 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(19, 35, 56, 0.08);
+      border-top-color: var(--gold);
+    }
+
+    .service-num {
+      font-family: Georgia, serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-card h3 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-sub {
+      font-size: 0.95rem;
+      color: var(--slate-dark);
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-list {
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--slate);
+    }
+
+    .service-list li {
+      margin-bottom: 8px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .service-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* About / Credentials */
+    .about-section {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .headshot-placeholder {
+      background-color: var(--off-white);
+      border: 2px dashed #cbd5e0;
+      border-radius: 6px;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--slate);
+    }
+
+    .about-content h2 {
+      font-size: 2.1rem;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: var(--slate);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .credentials-box {
+      background-color: var(--off-white);
+      border-left: 4px solid var(--gold);
+      padding: 20px 24px;
+      margin-top: 24px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .credentials-box h4 {
+      color: var(--navy);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .credentials-box ul {
+      list-style: none;
+      font-size: 0.93rem;
+      color: var(--slate-dark);
+    }
+
+    .credentials-box li {
+      margin-bottom: 6px;
+    }
+
+    /* How It Works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .step-card {
+      background: var(--white);
+      padding: 32px 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .step-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .step-card h3 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    /* Contact / Consultation */
+    .contact-section {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .contact-info p {
+      color: #cbd5e0;
+      margin-bottom: 28px;
+      font-size: 1.02rem;
+    }
+
+    .contact-details {
+      list-style: none;
+    }
+
+    .contact-details li {
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+      color: #e2e8f0;
+    }
+
+    .contact-details strong {
+      color: var(--gold);
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .contact-form {
+      background-color: var(--white);
+      color: var(--slate-dark);
+      padding: 36px;
+      border-radius: 6px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0d1928;
+      color: #a0aec0;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 820px) {
+      .hero h1 { font-size: 2.3rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand-name">Mark Chlan, <span>CPA</span></a>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#contact" class="btn btn-gold">Schedule Consultation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">Certified Public Accountant • <span class="placeholder">Bel Air, Maryland</span></div>
+      <h1>Mark Chlan, CPA</h1>
+      <p class="hero-sub">
+        Comprehensive tax preparation, payroll administration, and proactive tax planning for individuals, small businesses, and estates—with direct, year-round CPA access.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold">Request a Consultation</a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Signals Bar -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item"><span class="dot">✓</span> Licensed CPA (<span class="placeholder">Maryland</span> #<span class="placeholder">[License Number]</span>)</div>
+      <div class="trust-item"><span class="dot">✓</span> <span class="placeholder">[XX]+</span> Years of Tax &amp; Accounting Experience</div>
+      <div class="trust-item"><span class="dot">✓</span> Direct Partner-Level Service (No Junior Handoffs)</div>
+      <div class="trust-item"><span class="dot">✓</span> Encrypted Client Portal &amp; Secure E-Filing</div>
+    </div>
+  </div>
+
+  <!-- 4 Core Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Areas of Practice</span>
+        <h2>Focused Tax &amp; Accounting Services</h2>
+        <p>Tailored compliance and planning built around four core areas to support your household, business, and long-term legacy.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Pillar 1: Personal -->
+        <div class="service-card">
+          <div class="service-num">01 / PERSONAL</div>
+          <h3>Personal Tax</h3>
+          <div class="service-sub">Accurate individual filings and proactive tax-saving strategies.</div>
+          <ul class="service-list">
+            <li>Federal &amp; multi-state Form 1040 preparation</li>
+            <li>Investment, equity compensation &amp; rental property income</li>
+            <li>Year-end tax projections &amp; withholding reviews</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 2: Business -->
+        <div class="service-card">
+          <div class="service-num">02 / BUSINESS</div>
+          <h3>Business Tax</h3>
+          <div class="service-sub">Entity-specific filings and deduction planning for growing companies.</div>
+          <ul class="service-list">
+            <li>S-Corp (1120-S), Partnership (1065) &amp; LLC filings</li>
+            <li>Quarterly estimated tax calculations &amp; compliance</li>
+            <li>Entity structure selection &amp; tax-minimization reviews</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 3: Payroll -->
+        <div class="service-card">
+          <div class="service-num">03 / PAYROLL</div>
+          <h3>Payroll Services</h3>
+          <div class="service-sub">Dependable payroll processing and tax filings on time, every time.</div>
+          <ul class="service-list">
+            <li>Full-service payroll setup &amp; scheduled pay runs</li>
+            <li>Federal, state &amp; local payroll tax deposits</li>
+            <li>Quarterly Form 941s, annual W-2s &amp; 1099-NEC filings</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 4: Estate -->
+        <div class="service-card">
+          <div class="service-num">04 / ESTATE</div>
+          <h3>Estate &amp; Trust Tax</h3>
+          <div class="service-sub">Thoughtful fiduciary compliance to protect and transfer wealth.</div>
+          <ul class="service-list">
+            <li>Estate &amp; Trust income tax returns (Form 1041)</li>
+            <li>Federal gift tax filings (Form 709)</li>
+            <li>Coordination with estate attorneys &amp; financial advisors</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Credentials -->
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="headshot-placeholder">
+        <strong>[Professional Headshot Photo]</strong>
+        <p style="font-size: 0.85rem; margin-top: 8px;">Recommended: 4:5 portrait photo against a clean, neutral background</p>
+      </div>
+
+      <div class="about-content">
+        <span class="section-label">About the Firm</span>
+        <h2>Dedicated Expertise Without the Big-Firm Runaround</h2>
+        <p>
+          Mark Chlan, CPA is an independent accounting practice serving individuals, families, and closely held businesses in <span class="placeholder">Bel Air / Harford County, Maryland</span> and remotely nationwide.
+        </p>
+        <p>
+          <span class="placeholder">[Insert 2–3 sentences on Mark's background, previous firm/industry experience, and philosophy—e.g., "With over XX years of public accounting experience, Mark founded his practice to give clients direct access to an experienced CPA who understands how personal, business, and estate decisions fit together."]</span>
+        </p>
+
+        <div class="credentials-box">
+          <h4>Credentials &amp; Memberships</h4>
+          <ul>
+            <li><strong>CPA License:</strong> <span class="placeholder">Maryland</span> Board of Accountancy — License #<span class="placeholder">[XXXXXXXX]</span></li>
+            <li><strong>Education:</strong> <span class="placeholder">[Degree, e.g., B.S. in Accounting]</span>, <span class="placeholder">[University Name]</span></li>
+            <li><strong>Affiliations:</strong> <span class="placeholder">[AICPA / State Society of CPAs]</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Client Process</span>
+        <h2>How We Work Together</h2>
+        <p>A straightforward, secure workflow designed to save you time and eliminate tax-season surprises.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-circle">1</div>
+          <h3>Introductory Consultation</h3>
+          <p>We review your prior returns, current tax situation, and goals during a brief phone or video call to confirm fit and provide transparent pricing.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-circle">2</div>
+          <h3>Secure Document Upload</h3>
+          <p>Receive a customized checklist and upload your tax or payroll documents safely through our encrypted client portal—or meet in person in <span class="placeholder">Bel Air</span>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-circle">3</div>
+          <h3>Review, File &amp; Plan</h3>
+          <p>Mark personally prepares and walks you through your completed return before electronic filing, outlining proactive steps for the year ahead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Consultation -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="section-label">Get Started</span>
+        <h2>Schedule a Consultation</h2>
+        <p>
+          Ready to simplify your tax preparation, streamline payroll, or plan ahead for your business or estate? Reach out directly to start a conversation.
+        </p>
+
+        <ul class="contact-details">
+          <li>
+            <strong>Office Location</strong>
+            <span class="placeholder">44 North Main St.</span>, <span class="placeholder">Bel Air, Maryland 21014</span><br />
+            <em>(In-person &amp; virtual appointments available)</em>
+          </li>
+          <li>
+            <strong>Phone</strong>
+            <span class="placeholder">(410) 879-7554</span>
+          </li>
+          <li>
+            <strong>Email</strong>
+            <span class="placeholder">[mark@markchlancpa.com]</span>
+          </li>
+          <li>
+            <strong>Office Hours</strong>
+            <span class="placeholder">[Monday – Friday: 9:00 AM – 5:00 PM]</span>
+          </li>
+        </ul>
+      </div>
+      <form id="consult-form" class="contact-form" action="https://formsubmit.co/456f019c706738f13be577458dc70cbb" method="POST">
+        <!-- Optional: custom subject line and disable FormSubmit's default CAPTCHA screen -->
+        <input type="hidden" name="_subject" value="New Consultation Inquiry — Mark Chlan, CPA" />
+        <input type="hidden" name="_captcha" value="false" />
+      
+        <!-- Honeypot field: leave blank -->
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" />
+        </div>
+        <div class="form-group">
+          <label for="service">Primary Service Needed</label>
+          <select id="service" name="service">
+            <option>Personal Tax Preparation &amp; Planning</option>
+            <option>Business Tax (LLC, S-Corp, Partnership)</option>
+            <option>Payroll Services</option>
+            <option>Estate &amp; Trust Tax</option>
+            <option>Multiple Services / Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Brief Note on How Mark Can Help</label>
+          <textarea id="message" name="message" rows="3" placeholder="Tell us a bit about your filing needs or timeline..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Send Inquiry</button>
+      </form>
+      
+      <script>
+        document.getElementById("consult-form").addEventListener("submit", function (e) {
+          if (this.querySelector('input[name="_honey"]').value.trim() !== "") {
+            e.preventDefault();
+          }
+        });
+      </script>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Mark Chlan, CPA. All rights reserved. | <span class="placeholder">Bel Air, Maryland</span> Certified Public Accountant</p>
+    </div>
+  </footer>
+
+</body>
+</html>
